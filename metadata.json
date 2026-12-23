@@ -1,0 +1,6 @@
+{
+  "name": "Dukaan Dost",
+  "description": "AI-powered business assistant and daily bookkeeping platform for Indian kirana shops and small retailers.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
