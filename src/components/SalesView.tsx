@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { Fragment, useEffect, useState, type FormEvent } from 'react';
 import { ChevronDown, ChevronUp, Plus, Search, Trash2 } from 'lucide-react';
 import { apiFetch, formatDate, formatINR, todayIST } from '../lib/api.ts';
 import type { CustomerRecord, ProductRecord, SaleRecord } from '../lib/types.ts';
@@ -266,7 +266,7 @@ export default function SalesView({ onDataChanged }: SalesViewProps) {
                     </thead>
                     <tbody className="divide-y divide-[#EFECE4]">
                       {cart.map((c, idx) => (
-                        <tr key={idx}>
+                        <tr key={c.productId ?? `${c.productName}-${idx}`}>
                           <td className="px-3 py-2 font-medium">{c.productName}</td>
                           <td className="px-3 py-2 text-right font-mono-num">{c.quantity}</td>
                           <td className="px-3 py-2 text-right font-mono-num">
@@ -465,8 +465,8 @@ export default function SalesView({ onDataChanged }: SalesViewProps) {
               </thead>
               <tbody className="divide-y divide-[#EFECE4]">
                 {sales.map((sale) => (
-                  <>
-                    <tr key={sale.id} className="hover:bg-[#FAFAF7]">
+                  <Fragment key={sale.id}>
+                    <tr className="hover:bg-[#FAFAF7]">
                       <td className="px-5 py-3">
                         <span className="font-mono-num text-xs font-medium text-[#1E2421]">
                           {sale.invoiceNumber}
@@ -534,7 +534,7 @@ export default function SalesView({ onDataChanged }: SalesViewProps) {
                         </td>
                       </tr>
                     )}
-                  </>
+                  </Fragment>
                 ))}
               </tbody>
             </table>
